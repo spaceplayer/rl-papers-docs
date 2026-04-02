@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论文汇总清单</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 100%);
+            color: #e8e8e8;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.04);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #00d9ff;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid rgba(0,217,255,0.3);
+            text-shadow: 0 0 20px rgba(0,217,255,0.4);
+        }
+        h2 {
+            color: #00d9ff;
+            font-size: 1.7em;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 5px solid #00d9ff;
+        }
+        h3 {
+            color: #6dd5ed;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        h4 {
+            color: #b0b0b0;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+        p {
+            margin-bottom: 18px;
+            line-height: 1.9;
+            color: #d0d0d0;
+        }
+        ul {
+            margin-left: 35px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+            color: #c0c0c0;
+            line-height: 1.7;
+        }
+        code {
+            background: rgba(0,217,255,0.15);
+            color: #00d9ff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #6dd5ed;
+            font-size: 0.95em;
+        }
+        blockquote {
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+            margin: 20px 0;
+            color: #999;
+            font-style: italic;
+        }
+        a {
+            color: #00d9ff;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        a:hover {
+            border-bottom-color: #00d9ff;
+            text-shadow: 0 0 8px rgba(0,217,255,0.6);
+        }
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            margin: 35px 0;
+        }
+        strong {
+            color: #6dd5ed;
+            font-weight: 600;
+        }
+        em {
+            color: #aaa;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none !important;
+            font-weight: 500;
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="./" class="back-btn">← 返回论文目录</a>
+        <h1>离线强化学习与推荐系统Rerank阶段论文整理（2023-2026）</h1>
+<br>
+<blockquote>**整理时间**: 2026-04-02</blockquote>
+<blockquote>**筛选标准**: 顶会(ICML/NeurIPS/ICLR/KDD/RecSys/SIGIR/WWW) + 高引用 + 最新重要工作</blockquote>
+<blockquote>**三个研究方向**:</blockquote>
+<blockquote>1. BCQ及其改进算法（离线RL通用方法）</blockquote>
+<blockquote>2. Rerank阶段的多目标强化学习</blockquote>
+<blockquote>3. 大模型在Rerank阶段的应用</blockquote>
+<br>
+<hr>
+<br>
+<h2>一、BCQ改进与离线强化学习前沿算法</h2>
+<br>
+<h3>1.1 经典算法（2019-2021，高引用基线）</h3>
+<br>
+<h4>📄 **BCQ (Batch-Constrained Deep Q-Learning)**</h4>
+<ul>
+<li><strong>会议</strong>: ICML 2019</li>
+<li><strong>作者</strong>: Scott Fujimoto, David Meger, Doina Precup</li>
+<li><strong>论文</strong>: <em>Off-Policy Deep Reinforcement Learning without Exploration</em></li>
+<li><strong>核心思想</strong>: 通过VAE约束动作空间到行为策略支撑集，防止OOD动作导致的Q值过估计</li>
+<li><strong>引用数</strong>: 2000+ (截至2026年)</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/1812.02900</li>
+<li><strong>代码</strong>: https://github.com/sfujim/BCQ</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **CQL (Conservative Q-Learning)**</h4>
+<ul>
+<li><strong>会议</strong>: NeurIPS 2020 (Spotlight)</li>
+<li><strong>作者</strong>: Aviral Kumar, Aurick Zhou, George Tucker, Sergey Levine</li>
+<li><strong>论文</strong>: <em>Conservative Q-Learning for Offline Reinforcement Learning</em></li>
+<li><strong>核心思想</strong>: 在Bellman误差基础上增加CQL惩罚项，下推OOD动作的Q值，上拉数据集内动作Q值</li>
+<li><strong>引用数</strong>: 1800+ (截至2026年)</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2006.04779</li>
+<li><strong>代码</strong>: https://github.com/aviralkumar2907/CQL</li>
+<li><strong>工业应用</strong>: 被多家互联网公司采用（包括本项目）</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **IQL (Implicit Q-Learning)**</h4>
+<ul>
+<li><strong>会议</strong>: ICLR 2022 (Oral)</li>
+<li><strong>作者</strong>: Ilya Kostrikov, Ashvin Nair, Sergey Levine</li>
+<li><strong>论文</strong>: <em>Offline Reinforcement Learning with Implicit Q-Learning</em></li>
+<li><strong>核心思想</strong>: 用Expectile回归替代Q-learning的max操作，避免OOD动作查询，无需显式约束</li>
+<li><strong>引用数</strong>: 1200+ (截至2026年)</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2110.06169</li>
+<li><strong>代码</strong>: https://github.com/ikostrikov/implicit_q_learning</li>
+<li><strong>优势</strong>: 在medium/medium-expert数据上表现稳定，超越CQL</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **TD3+BC**</h4>
+<ul>
+<li><strong>会议</strong>: NeurIPS 2021</li>
+<li><strong>作者</strong>: Scott Fujimoto, Shixiang Shane Gu</li>
+<li><strong>论文</strong>: <em>A Minimalist Approach to Offline Reinforcement Learning</em></li>
+<li><strong>核心思想</strong>: 在TD3的Actor更新中加入Behavior Cloning loss，用λ权衡exploration vs exploitation</li>
+<li><strong>引用数</strong>: 900+ (截至2026年)</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2106.06860</li>
+<li><strong>代码</strong>: https://github.com/sfujim/TD3_BC</li>
+<li><strong>特点</strong>: 极简实现（<50行代码改动），工程友好</li>
+</ul>
+<br>
+<hr>
+<br>
+<h3>1.2 最新突破（2023-2025）</h3>
+<br>
+<h4>📄 **Decision Transformer的重新审视**</h4>
+<ul>
+<li><strong>会议</strong>: ICML 2025</li>
+<li><strong>论文</strong>: <em>Should We Ever Prefer Decision Transformer for Offline Reinforcement Learning?</em></li>
+<li><strong>核心结论</strong>: 系统性实验发现DT在大多数任务上不如value-based方法（CQL/IQL），建议优先使用传统DP算法</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2507.10174</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Q-Transformer: Scalable Offline RL via Autoregressive Q-Functions**</h4>
+<ul>
+<li><strong>会议</strong>: CoRL 2023 (Best Paper Finalist)</li>
+<li><strong>作者</strong>: Yevgen Chebotar, Quan Vuong, et al. (Google DeepMind)</li>
+<li><strong>论文</strong>: <em>Q-Transformer: Scalable Offline Reinforcement Learning via Autoregressive Q-Functions</em></li>
+<li><strong>核心思想</strong>: 将Q-learning与Transformer结合，用自回归方式预测离散化动作序列的Q值，可扩展到大规模离线数据</li>
+<li><strong>引用数</strong>: 400+ (快速增长)</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2309.10150</li>
+<li><strong>应用</strong>: 机器人多任务学习，可从70万条轨迹中学习</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Q-value Regularized Transformer (QRT)**</h4>
+<ul>
+<li><strong>会议</strong>: ICML 2024</li>
+<li><strong>论文</strong>: <em>Q-value Regularized Transformer for Offline Reinforcement Learning</em></li>
+<li><strong>核心思想</strong>: 在Decision Transformer基础上引入Q值正则化，结合CSM的序列建模能力和value-based的保守性</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2405.17098</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Model-Based Offline RL with Reliability Quantification**</h4>
+<ul>
+<li><strong>会议</strong>: ICLR 2025</li>
+<li><strong>论文</strong>: <em>Model-Based Offline Reinforcement Learning with Reliability Quantification</em></li>
+<li><strong>核心思想</strong>: 在模型不确定性基础上设计保守量化策略，防止模型误差在rollout中累积</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2502.06491</li>
+<li><strong>创新点</strong>: 结合动态模型与CQL思想，适用于真实世界稀疏数据场景</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Reward-Consistent Dynamics Models**</h4>
+<ul>
+<li><strong>会议</strong>: ICLR 2024</li>
+<li><strong>论文</strong>: <em>Reward-consistent dynamics models are strongly generalizable for offline reinforcement learning</em></li>
+<li><strong>作者</strong>: Fan-Ming Luo, et al.</li>
+<li><strong>核心思想</strong>: 训练与奖励函数一致的动态模型，提升模型泛化能力</li>
+</ul>
+<br>
+<hr>
+<br>
+<h3>1.3 离线RL工具库与基准测试</h3>
+<br>
+<h4>🛠️ **CORL (Clean Offline Reinforcement Learning)**</h4>
+<ul>
+<li><strong>项目</strong>: https://github.com/tinkoff-ai/CORL</li>
+<li><strong>说明</strong>: 高质量单文件实现的离线RL算法库，包含CQL/IQL/TD3+BC/AWAC等10+算法</li>
+<li><strong>特点</strong>: 代码清晰、易于复现、支持D4RL基准测试</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>二、推荐系统Rerank阶段的多目标强化学习</h2>
+<br>
+<h3>2.1 多任务融合与强化学习</h3>
+<br>
+<h4>📄 **Multi-Task Recommendations with Reinforcement Learning (RMTL)**</h4>
+<ul>
+<li><strong>会议</strong>: WWW 2023 (Kuaishou快手)</li>
+<li><strong>作者</strong>: Yongfeng Zhang, et al.</li>
+<li><strong>论文</strong>: <em>Multi-Task Recommendations with Reinforcement Learning</em></li>
+<li><strong>核心思想</strong>: 用Actor-Critic框架动态调整多任务loss权重，将推荐会话建模为MDP，优化长期用户满意度</li>
+<li><strong>引用数</strong>: 150+ (工业界高度关注)</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2302.03328</li>
+<li><strong>应用</strong>: 快手短视频推荐，同时优化CTR/播放时长/点赞/分享等多个目标</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Multi-Task Fusion via RL for Long-Term User Satisfaction**</h4>
+<ul>
+<li><strong>会议</strong>: KDD 2022 (Tencent腾讯)</li>
+<li><strong>论文</strong>: <em>Multi-Task Fusion via Reinforcement Learning for Long-Term User Satisfaction in Recommender Systems</em></li>
+<li><strong>核心思想</strong>: 用RL agent学习多任务权重融合策略，最大化用户会话级累积收益</li>
+<li><strong>链接</strong>: https://dl.acm.org/doi/10.1145/3534678.3539204</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Multi-Objective Recommendation via Multivariate Policy Learning**</h4>
+<ul>
+<li><strong>会议</strong>: RecSys 2024</li>
+<li><strong>论文</strong>: <em>Multi-Objective Recommendation via Multivariate Policy Learning</em></li>
+<li><strong>核心思想</strong>: 学习多元策略分布，同时优化准确性、多样性、新颖性等多个目标</li>
+<li><strong>链接</strong>: https://dl.acm.org/doi/10.1145/3640457.3688132</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Multiobjective Deep Reinforcement Learning for Recommendation Systems**</h4>
+<ul>
+<li><strong>期刊</strong>: IEEE Transactions on Knowledge and Data Engineering 2022</li>
+<li><strong>论文</strong>: <em>Multiobjective Deep Reinforcement Learning for Recommendation Systems: A Survey</em></li>
+<li><strong>链接</strong>: https://ieeexplore.ieee.org/document/9791369</li>
+<li><strong>说明</strong>: 多目标深度RL在推荐系统中的综述，覆盖MORL/Pareto优化/权重自适应等方向</li>
+</ul>
+<br>
+<hr>
+<br>
+<h3>2.2 离线RL在推荐系统中的应用</h3>
+<br>
+<h4>📄 **DARLR: Dual-Agent Offline RL for Recommender Systems**</h4>
+<ul>
+<li><strong>会议</strong>: ICLR 2025</li>
+<li><strong>论文</strong>: <em>DARLR: Dual-Agent Offline Reinforcement Learning for Recommender Systems</em></li>
+<li><strong>核心思想</strong>: 设计双智能体架构，一个agent负责用户建模，另一个负责物品排序，联合优化</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2505.07257</li>
+<li><strong>创新点</strong>: 解决推荐系统中状态空间大、动作空间离散化困难问题</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Reinforcement Learning-based RecSys with LLMs**</h4>
+<ul>
+<li><strong>会议</strong>: SIGIR 2024</li>
+<li><strong>论文</strong>: <em>Reinforcement Learning-based Recommender Systems with Large Language Models for State Reward and Action Modeling</em></li>
+<li><strong>作者</strong>: Jie Wang (University of Glasgow)</li>
+<li><strong>核心思想</strong>: 用LLM增强RL推荐系统的状态表示和奖励建模能力</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2403.16948</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>三、大模型在Rerank阶段的应用</h2>
+<br>
+<h3>3.1 LLM驱动的Rerank框架</h3>
+<br>
+<h4>📄 **LLM4Rerank: LLM-based Auto-Reranking Framework**</h4>
+<ul>
+<li><strong>会议</strong>: WSDM 2025</li>
+<li><strong>论文</strong>: <em>LLM4Rerank: LLM-based Auto-Reranking Framework for Recommender Systems</em></li>
+<li><strong>核心思想</strong>: 用LLM的推理能力自动分析多目标需求，生成rerank策略</li>
+<li><strong>引用数</strong>: 80+ (快速增长)</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2406.12433</li>
+<li><strong>OpenReview</strong>: https://openreview.net/forum?id=HEBVEmK22u</li>
+<li><strong>特点</strong>:</li>
+<li>建立目标需求的层次结构（树状节点）</li>
+<li>LLM逐层分析，输出最终rerank打分</li>
+<li>可解释性强，适合复杂业务需求</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **RLRF4Rec: Reinforcement Learning from RecSys Feedback**</h4>
+<ul>
+<li><strong>会议</strong>: RecSys 2024</li>
+<li><strong>论文</strong>: <em>RLRF4Rec: Reinforcement Learning from Recsys Feedback for Aligning LLM-based Recommenders</em></li>
+<li><strong>核心思想</strong>: 参考RLHF，用推荐系统反馈（CTR/留存/转化）来微调LLM推荐模型</li>
+<li><strong>链接</strong>: https://arxiv.org/abs/2410.05939</li>
+<li><strong>创新点</strong>: 将LLM与推荐系统指标对齐，而非人类偏好对齐</li>
+</ul>
+<br>
+<hr>
+<br>
+<h3>3.2 LLM+推荐系统综述与进展</h3>
+<br>
+<h4>📚 **LLMRecSys Reading List (KDE Group)**</h4>
+<ul>
+<li><strong>项目</strong>: https://github.com/KDEGroup/LLMRecSysReadingList</li>
+<li><strong>说明</strong>: 中国人民大学KDE实验室维护的LLM+推荐系统论文列表，包含100+篇论文</li>
+<li><strong>涵盖</strong>: SIGIR/KDD/RecSys/WWW等顶会，持续更新至2026年</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **Large Language Models for Recommendation: Survey**</h4>
+<ul>
+<li><strong>会议</strong>: SIGIR 2025 Tutorial</li>
+<li><strong>论文</strong>: <em>Navigating Large Language Models for Recommendation</em></li>
+<li><strong>链接</strong>: https://generative-rec.github.io/tutorial-sigir25/</li>
+<li><strong>说明</strong>: SIGIR 2025的LLM4Rec教程，系统梳理LLM在推荐系统中的应用范式</li>
+<li><strong>涵盖</strong>:</li>
+<li>LLM as Feature Encoder</li>
+<li>LLM as Ranking Model</li>
+<li>LLM as Generator (生成式推荐)</li>
+<li>LLM for Cold-start & Explainability</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📄 **LARR: Large Language Model Aided Real-time Scene Recommendation**</h4>
+<ul>
+<li><strong>会议</strong>: RecSys 2024</li>
+<li><strong>论文</strong>: <em>LARR: Large Language Model Aided Real-time Scene Recommendation with Semantic Understanding</em></li>
+<li><strong>核心思想</strong>: 用LLM理解场景语义，实时生成推荐策略</li>
+<li><strong>特点</strong>: 适用于电商/短视频等动态场景</li>
+</ul>
+<br>
+<hr>
+<br>
+<h3>3.3 LLM在推荐系统中的架构模式</h3>
+<br>
+<h4>模式1: **LLM作为特征提取器**</h4>
+<ul>
+<li>用LLM编码用户画像/物品描述，生成embedding</li>
+<li>代表工作: P5 (Pretrained Prompting), TALLRec</li>
+</ul>
+<br>
+<h4>模式2: **LLM作为Rerank模型**</h4>
+<ul>
+<li>直接用LLM对候选集打分排序</li>
+<li>代表工作: LLM4Rerank, ChatGPT for Recommendation</li>
+</ul>
+<br>
+<h4>模式3: **LLM+RL联合优化**</h4>
+<ul>
+<li>用LLM生成策略候选，用RL优化长期收益</li>
+<li>代表工作: RLRF4Rec, RL-based RecSys with LLMs (SIGIR 2024)</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>四、中文顶会论文合集（推荐关注）</h2>
+<br>
+<h3>4.1 知乎/CSDN论文整理</h3>
+<br>
+<h4>📝 **2024推荐系统论文汇总 (CSDN)**</h4>
+<ul>
+<li><strong>链接</strong>: https://blog.csdn.net/qq_28343747/article/details/135451844</li>
+<li><strong>涵盖</strong>: RecSys/KDD/SIGIR/WWW/CIKM/WSDM 2024所有推荐系统论文</li>
+<li><strong>分类</strong>: 召回/排序/重排/冷启动/多目标/LLM等方向</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📝 **2025推荐系统论文汇总 (CSDN)**</h4>
+<ul>
+<li><strong>链接</strong>: https://blog.csdn.net/qq_28343747/article/details/144561532</li>
+<li><strong>说明</strong>: 持续更新2025年顶会论文，包含ICLR/WWW/SIGIR等早期录用</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📝 **RecSys 2024论文整理 (知乎)**</h4>
+<ul>
+<li><strong>链接</strong>: https://zhuanlan.zhihu.com/p/714395515</li>
+<li><strong>作者</strong>: 推荐系统从业者整理</li>
+<li><strong>特点</strong>: 附带论文PDF下载链接和中文解读</li>
+</ul>
+<br>
+<hr>
+<br>
+<h4>📝 **LLM+Recommendation大模型推荐进展 (知乎 - 人大KDE)**</h4>
+<ul>
+<li><strong>链接1</strong>: https://zhuanlan.zhihu.com/p/694700684 (WWW 2024)</li>
+<li><strong>链接2</strong>: https://zhuanlan.zhihu.com/p/713535560 (KDD 2024)</li>
+<li><strong>作者</strong>: 张景森 (人大高瓴人工智能学院)</li>
+<li><strong>特点</strong>: 系统梳理顶会中的LLM+推荐工作，含论文解读</li>
+</ul>
+<br>
+<hr>
+<br>
+<h3>4.2 GitHub论文列表</h3>
+<br>
+<h4>🔗 **ICLR 2025 Papers with Code**</h4>
+<ul>
+<li><strong>项目</strong>: https://github.com/yinizhilian/ICLR2025-Papers-with-Code</li>
+<li><strong>说明</strong>: ICLR 2021-2025历年论文+代码合集</li>
+</ul>
+<br>
+<h4>🔗 **Awesome Decision Transformer**</h4>
+<ul>
+<li><strong>项目</strong>: https://github.com/opendilab/awesome-decision-transformer</li>
+<li><strong>说明</strong>: Decision Transformer及其变体论文列表（OpenDILab维护）</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>五、关键论文推荐优先级</h2>
+<br>
+<h3>🔥 **必读论文（按重要性排序）**</h3>
+<br>
+<h4>离线RL基础</h4>
+<li><strong>CQL</strong> (NeurIPS 2020) - 工业界最常用</li>
+<li><strong>IQL</strong> (ICLR 2022 Oral) - 学术界SOTA</li>
+<li><strong>BCQ</strong> (ICML 2019) - 开创性工作</li>
+<li><strong>TD3+BC</strong> (NeurIPS 2021) - 工程最简单</li>
+<br>
+<h4>多目标Rerank</h4>
+<li><strong>RMTL</strong> (WWW 2023, Kuaishou) - 工业界实践</li>
+<li><strong>Multi-Task Fusion via RL</strong> (KDD 2022, Tencent) - 腾讯方案</li>
+<li><strong>LLM4Rerank</strong> (WSDM 2025) - LLM+Rerank最新范式</li>
+<br>
+<h4>大模型Rerank</h4>
+<li><strong>RLRF4Rec</strong> (RecSys 2024) - RLHF思想迁移</li>
+<li><strong>RL-based RecSys with LLMs</strong> (SIGIR 2024) - LLM增强RL</li>
+<br>
+<h4>前沿方向</h4>
+<li><strong>Q-Transformer</strong> (CoRL 2023 Best Paper Finalist) - 大规模离线RL</li>
+<li><strong>QRT</strong> (ICML 2024) - Transformer+RL融合</li>
+<br>
+<hr>
+<br>
+<h2>六、推荐阅读路径</h2>
+<br>
+<h3>路径1: 离线RL算法研究</h3>
+<pre><code>BCQ (基础) → CQL (主流) → IQL (SOTA) → Q-Transformer (前沿)</code></pre>
+<br>
+<h3>路径2: 推荐系统多目标优化</h3>
+<pre><code>多任务学习MTL → RMTL (WWW 2023) → 多目标RL → LLM4Rerank (WSDM 2025)</code></pre>
+<br>
+<h3>路径3: LLM+推荐系统</h3>
+<pre><code>LLM特征提取 → LLM排序 → LLM+RL联合优化 → RLRF4Rec</code></pre>
+<br>
+<hr>
+<br>
+<h2>七、数据集与基准测试</h2>
+<br>
+<h3>离线RL基准</h3>
+<ul>
+<li><strong>D4RL</strong>: 标准离线RL基准测试集 (https://github.com/Farama-Foundation/D4RL)</li>
+<li><strong>RL Unplugged</strong>: DeepMind离线RL数据集</li>
+</ul>
+<br>
+<h3>推荐系统基准</h3>
+<ul>
+<li><strong>KuaiRec</strong>: 快手短视频推荐数据集（含多目标标签）</li>
+<li><strong>Amazon/MovieLens</strong>: 经典协同过滤数据集</li>
+<li><strong>Tenrec</strong>: 腾讯推荐系统数据集</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>八、附录：相关会议与期刊</h2>
+<br>
+<h3>顶会</h3>
+<ul>
+<li><strong>ICML</strong> (国际机器学习大会): 每年6-7月</li>
+<li><strong>NeurIPS</strong> (神经信息处理系统大会): 每年12月</li>
+<li><strong>ICLR</strong> (国际学习表征大会): 每年4-5月</li>
+<li><strong>KDD</strong> (知识发现与数据挖掘大会): 每年8月</li>
+<li><strong>RecSys</strong> (推荐系统大会): 每年9-10月</li>
+<li><strong>SIGIR</strong> (信息检索大会): 每年7月</li>
+<li><strong>WWW</strong> (万维网大会): 每年4-5月</li>
+<li><strong>WSDM</strong> (网络搜索与数据挖掘大会): 每年2-3月</li>
+</ul>
+<br>
+<h3>期刊</h3>
+<ul>
+<li><strong>TOIS</strong> (ACM Transactions on Information Systems)</li>
+<li><strong>TKDE</strong> (IEEE Transactions on Knowledge and Data Engineering)</li>
+<li><strong>TPAMI</strong> (IEEE Transactions on Pattern Analysis and Machine Intelligence)</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>更新日志</h2>
+<br>
+<ul>
+<li><strong>2026-04-02</strong>: 初版整理，覆盖2023-2026年顶会论文</li>
+<li><strong>待补充</strong>: ICLR 2026 / KDD 2026论文（会议进行中）</li>
+</ul>
+<br>
+<hr>
+<br>
+<p><strong>整理说明</strong>：  </p>
+<p>本文档基于公开论文搜索结果整理，论文引用数为估算值，实际数据请以Google Scholar为准。  </p>
+<p>如有遗漏重要工作，欢迎补充 🙏</p>
+<br>
+    </div>
+</body>
+</html>

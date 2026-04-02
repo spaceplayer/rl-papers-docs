@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>强化学习与推荐系统论文整理</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 {
+            font-size: 2.5em;
+            color: #00d9ff;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0,217,255,0.5);
+        }
+        .meta { text-align: center; color: #888; margin-bottom: 40px; }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+        }
+        .stat-number { font-size: 2.5em; color: #00d9ff; font-weight: 700; display: block; }
+        .stat-label { color: #888; font-size: 0.9em; margin-top: 5px; }
+        .paper-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .paper-card:hover {
+            border-color: #00d9ff;
+            box-shadow: 0 8px 30px rgba(0,217,255,0.2);
+            transform: translateY(-2px);
+        }
+        .paper-title { font-size: 1.5em; color: #00d9ff; margin-bottom: 15px; font-weight: 600; }
+        .paper-desc { color: #b0b0b0; margin-bottom: 20px; line-height: 1.8; }
+        .paper-desc ul { margin-top: 10px; margin-left: 20px; }
+        .download-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 强化学习与推荐系统论文整理</h1>
+        <div class="meta">
+            <p>整理时间：2026-04-02 | 作者：郑新志</p>
+            <p>覆盖 2023-2026 年顶会论文</p>
+        </div>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">55+</span>
+                <span class="stat-label">顶会论文</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">3</span>
+                <span class="stat-label">技术路径</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">65KB</span>
+                <span class="stat-label">详细解读</span>
+            </div>
+        </div>
+        <div class="paper-card">
+            <div class="paper-title">📄 1. 论文汇总清单 (14KB)</div>
+            <div class="paper-desc">55+篇论文快速索引</div>
+            <a href="./rl_rerank_papers_2023_2026.html" class="download-btn">📖 在线阅读</a>
+            <a href="./rl_rerank_papers_2023_2026.md" class="download-btn" style="background: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);">📥 MD文件</a>
+        </div>
+        <div class="paper-card">
+            <div class="paper-title">📄 2. 路径一+二详解 (30KB)</div>
+            <div class="paper-desc">离线RL + 多目标推荐</div>
+            <a href="./rl_rerank_papers_detailed_roadmap.html" class="download-btn">📖 在线阅读</a>
+            <a href="./rl_rerank_papers_detailed_roadmap.md" class="download-btn" style="background: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);">📥 MD文件</a>
+        </div>
+        <div class="paper-card">
+            <div class="paper-title">📄 3. 路径三：LLM在Rerank (21KB)</div>
+            <div class="paper-desc">大模型应用</div>
+            <a href="./rl_rerank_papers_llm_path.html" class="download-btn">📖 在线阅读</a>
+            <a href="./rl_rerank_papers_llm_path.md" class="download-btn" style="background: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);">📥 MD文件</a>
+        </div>
+    </div>
+</body>
+</html>
